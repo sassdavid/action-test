@@ -11,10 +11,10 @@ infrastructure.
 | `tfcensus-report.yml` | report mode: `tfcensus drift` SARIF from recorded plans, on Linux, macOS and Windows; `fail-on` exits 3 (`gate`) |
 | `tfcensus-comment.yml` | comment mode: one drift comment on pull requests that change `live/` or `plans/` |
 
-`renovate.yml` runs Renovate weekly as the `sassdavid-renovate` GitHub App. It opens one pull
-request per `mise.toml` tool, which `relgap-comment.yml` digests, and one when a new relgap-action
-or tfcensus-action release comes out. Merging a `mise.toml` pull request moves the pin; to test
-against an older version again, set the old pin by hand.
+`renovate.yml` runs Renovate after each push to `main` and weekly as the `sassdavid-renovate` GitHub
+App. It opens one pull request per `mise.toml` tool, which `relgap-comment.yml` digests, and one
+when a new relgap-action or tfcensus-action release comes out. Merging a `mise.toml` pull request
+moves the pin; to test against an older version again, set the old pin by hand.
 
 Unlike the tool repos, `renovate.json` doesn't group `mise.toml` updates, because comment mode is
 tested on one tool per pull request. `renovate.yml` and `renovate-config.yml` are the same files as
