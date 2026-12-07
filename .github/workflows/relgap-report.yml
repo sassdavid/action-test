@@ -29,7 +29,7 @@ jobs:
         with:
           persist-credentials: false
       - id: relgap
-        uses: sassdavid/relgap-action@72f0b2c5c6db2930ef7d3410e4700eeec60595e8 # v1.3.1
+        uses: sassdavid/relgap-action@ffb432570df179f163a1bba09e3626bc60e0f28c # v1.4.0
         with:
           mode: report
       - name: check the outputs
@@ -52,7 +52,7 @@ jobs:
         with:
           persist-credentials: false
       - id: relgap
-        uses: sassdavid/relgap-action@72f0b2c5c6db2930ef7d3410e4700eeec60595e8 # v1.3.1
+        uses: sassdavid/relgap-action@ffb432570df179f163a1bba09e3626bc60e0f28c # v1.4.0
         with:
           mode: report
           sarif: false
@@ -80,7 +80,7 @@ jobs:
         with:
           persist-credentials: false
       - id: relgap
-        uses: sassdavid/relgap-action@72f0b2c5c6db2930ef7d3410e4700eeec60595e8 # v1.3.1
+        uses: sassdavid/relgap-action@ffb432570df179f163a1bba09e3626bc60e0f28c # v1.4.0
         with:
           mode: report
           command: audit
@@ -102,7 +102,7 @@ jobs:
           persist-credentials: false
       - id: gate
         continue-on-error: true
-        uses: sassdavid/relgap-action@72f0b2c5c6db2930ef7d3410e4700eeec60595e8 # v1.3.1
+        uses: sassdavid/relgap-action@ffb432570df179f163a1bba09e3626bc60e0f28c # v1.4.0
         with:
           mode: report
           command: audit
@@ -128,7 +128,7 @@ jobs:
           persist-credentials: false
       - id: gate
         continue-on-error: true
-        uses: sassdavid/relgap-action@72f0b2c5c6db2930ef7d3410e4700eeec60595e8 # v1.3.1
+        uses: sassdavid/relgap-action@ffb432570df179f163a1bba09e3626bc60e0f28c # v1.4.0
         with:
           mode: report
           sarif: false
