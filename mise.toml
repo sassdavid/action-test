@@ -1,8 +1,23 @@
 # relgap outdated reports end-of-life versions, advisories and breaking changes for these pins,
 # and Renovate opens the pull requests that relgap digest comments on, one per tool.
 [tools]
-kubectl = "1.37.4"
+kubectl = "1.38.0"
 helm = "4.3.3"
 terraform = "1.17.3"
-gh = "2.107.0"
+gh = "2.108.0"
 jq = "1.8.2"
+# The workflow linter, as in the tool and action repos. relgap reports on this pin too.
+arbitre = "3.0.0"
+
+# No lockfile: Renovate updates mise.toml only here (lockFileMaintenance is off), and a lock
+# would make mise-action install with --locked. This overrides a global lockfile = true.
+[settings]
+lockfile = false
+
+[tasks.lint]
+description = "All linters: GitHub workflows"
+depends = ["lint:actions"]
+
+[tasks."lint:actions"]
+description = "arbitre on the workflows (.github/arbitre.yaml); annotations in GitHub Actions"
+run = "arbitre ${GITHUB_ACTIONS:+--format github}"

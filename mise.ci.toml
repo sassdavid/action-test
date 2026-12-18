@@ -1,0 +1,6 @@
+# Tools only CI needs, loaded with MISE_ENV=ci by lint.yml. Locally, mise never installs them.
+# shellcheck comes from the system (Homebrew): arbitre runs it on `run:` scripts. Renovate
+# updates the pin.
+
+[tools]
+shellcheck = "0.12.0"
