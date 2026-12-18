@@ -10,6 +10,8 @@ infrastructure.
 | `relgap-comment.yml` | comment mode: one `relgap digest --pull-request` comment on Renovate's `mise.toml` pull requests |
 | `tfcensus-report.yml` | report mode: `tfcensus drift` SARIF from recorded plans, on Linux, macOS and Windows; `fail-on` exits 3 (`gate`) |
 | `tfcensus-comment.yml` | comment mode: one drift comment on pull requests that change `live/` or `plans/` |
+| `lint.yml` | `mise run lint`: arbitre on the workflows, with `.github/arbitre.yaml`, as in the tool and action repos |
+| `security.yml` | zizmor in code scanning and dependency review, the same file as in the action repos |
 
 `renovate.yml` runs Renovate after each push to `main` and weekly as the `sassdavid-renovate` GitHub
 App. It opens one pull request per `mise.toml` tool, which `relgap-comment.yml` digests, and one

@@ -1,7 +1,7 @@
 # relgap-action report mode: SARIF in code scanning, annotations, step summary. The gate jobs
-# run on workflow_dispatch only and check that the action exits 3, since mise.toml pins
-# end-of-life versions on purpose and kubectl's latest release still has advisories. They pass
-# when the gate matches and fail when it doesn't.
+# run on workflow_dispatch only and check that the action exits 3: kubectl's latest release still
+# has advisories (GO-2025-3521 and GO-2025-3547 on 2026-12-18). They pass when the gate matches
+# and fail when it doesn't.
 name: relgap-report
 
 on:
@@ -29,7 +29,7 @@ jobs:
         with:
           persist-credentials: false
       - id: relgap
-        uses: sassdavid/relgap-action@ffb432570df179f163a1bba09e3626bc60e0f28c # v1.4.0
+        uses: sassdavid/relgap-action@deea64301f83dd7f17ce0402a02b4ba16e9f47dd # v1.4.1
         with:
           mode: report
       - name: check the outputs
@@ -52,7 +52,7 @@ jobs:
         with:
           persist-credentials: false
       - id: relgap
-        uses: sassdavid/relgap-action@ffb432570df179f163a1bba09e3626bc60e0f28c # v1.4.0
+        uses: sassdavid/relgap-action@deea64301f83dd7f17ce0402a02b4ba16e9f47dd # v1.4.1
         with:
           mode: report
           sarif: false
@@ -80,7 +80,7 @@ jobs:
         with:
           persist-credentials: false
       - id: relgap
-        uses: sassdavid/relgap-action@ffb432570df179f163a1bba09e3626bc60e0f28c # v1.4.0
+        uses: sassdavid/relgap-action@deea64301f83dd7f17ce0402a02b4ba16e9f47dd # v1.4.1
         with:
           mode: report
           command: audit
@@ -102,7 +102,7 @@ jobs:
           persist-credentials: false
       - id: gate
         continue-on-error: true
-        uses: sassdavid/relgap-action@ffb432570df179f163a1bba09e3626bc60e0f28c # v1.4.0
+        uses: sassdavid/relgap-action@deea64301f83dd7f17ce0402a02b4ba16e9f47dd # v1.4.1
         with:
           mode: report
           command: audit
@@ -128,7 +128,7 @@ jobs:
           persist-credentials: false
       - id: gate
         continue-on-error: true
-        uses: sassdavid/relgap-action@ffb432570df179f163a1bba09e3626bc60e0f28c # v1.4.0
+        uses: sassdavid/relgap-action@deea64301f83dd7f17ce0402a02b4ba16e9f47dd # v1.4.1
         with:
           mode: report
           sarif: false

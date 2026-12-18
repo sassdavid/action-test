@@ -29,7 +29,7 @@ jobs:
         with:
           persist-credentials: false
       - id: tfcensus
-        uses: sassdavid/tfcensus-action@00e22b9ed5df19a3fe37bb5f2ec1416ea302d703 # v1.3.0
+        uses: sassdavid/tfcensus-action@e1549597c471002088dc1b584d73f967237f9fe7 # v1.3.1
         with:
           mode: report
           from: plans
@@ -53,7 +53,7 @@ jobs:
         with:
           persist-credentials: false
       - id: tfcensus
-        uses: sassdavid/tfcensus-action@00e22b9ed5df19a3fe37bb5f2ec1416ea302d703 # v1.3.0
+        uses: sassdavid/tfcensus-action@e1549597c471002088dc1b584d73f967237f9fe7 # v1.3.1
         with:
           mode: report
           from: plans
@@ -82,7 +82,7 @@ jobs:
           persist-credentials: false
       - id: gate
         continue-on-error: true
-        uses: sassdavid/tfcensus-action@00e22b9ed5df19a3fe37bb5f2ec1416ea302d703 # v1.3.0
+        uses: sassdavid/tfcensus-action@e1549597c471002088dc1b584d73f967237f9fe7 # v1.3.1
         with:
           mode: report
           from: plans
