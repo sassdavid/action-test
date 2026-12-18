@@ -9,6 +9,11 @@ jq = "1.8.2"
 # The workflow linter, as in the tool and action repos. relgap reports on this pin too.
 arbitre = "3.0.0"
 
+# No lockfile: Renovate updates mise.toml only here (lockFileMaintenance is off), and a lock
+# would make mise-action install with --locked. This overrides a global lockfile = true.
+[settings]
+lockfile = false
+
 [tasks.lint]
 description = "All linters: GitHub workflows"
 depends = ["lint:actions"]
